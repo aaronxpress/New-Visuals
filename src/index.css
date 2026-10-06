@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Brand colours: --acc is the #723636 accent. */
+:root {
+  color-scheme: light;
+  --bg: #f8f7f3;
+  --panel: #ede6d8;
+  --ink: #1c1a17;
+  --mute: #6b645a;
+  --acc: #723636;
+  --accfg: #f9f6f0;
+  --tint: #fbfaf7;
+  --line: rgba(28, 26, 23, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Jost", system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: clip;
+}
+
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--acc);
+  color: var(--accfg);
+}
+
+.serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 300;
+}
+
+.swiss {
+  font-family: "Inter Tight", "Jost", system-ui, sans-serif;
+  font-weight: 400;
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.up {
+  animation: up 0.9s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .up {
+    animation: none;
+  }
+}
+
+/* Body text on the legal pages */
+@layer components {
+  .legal {
+    @apply text-[15px] leading-relaxed;
+  }
+  .legal h2 {
+    @apply mb-3 mt-12 text-2xl font-medium tracking-tight;
+  }
+  .legal p,
+  .legal ul {
+    @apply mt-4 text-[var(--mute)];
+  }
+  .legal > p:first-child {
+    @apply mt-0 text-[var(--ink)];
+  }
+  .legal ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+  .legal strong {
+    @apply font-medium text-[var(--ink)];
+  }
+  .legal a {
+    @apply underline underline-offset-2 transition hover:text-[var(--acc)];
+  }
+  .legal table {
+    @apply mt-6 w-full min-w-[560px] border-collapse text-left text-sm;
+  }
+  .legal th {
+    @apply border-b border-[var(--line)] py-3 pr-4 text-[11px] font-normal text-[var(--mute)];
+  }
+  .legal td {
+    @apply border-b border-[var(--line)] py-3 pr-4 align-top text-[var(--ink)];
+  }
+  .legal-list > div {
+    @apply grid gap-1 border-t border-[var(--line)] py-4 sm:grid-cols-3;
+  }
+  .legal-list dt {
+    @apply text-[11px] text-[var(--mute)] sm:pt-1;
+  }
+  .legal-list dd {
+    @apply sm:col-span-2;
+  }
+}

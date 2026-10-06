@@ -1,0 +1,114 @@
+import { Link } from "react-router-dom";
+import { CATS } from "../data";
+import { PHOTOS } from "../assets";
+import { Arrow } from "../icons";
+import useDocumentTitle from "../lib/useDocumentTitle";
+import PageHero from "../components/PageHero";
+import PhotoCollage from "../components/PhotoCollage";
+import Eyebrow from "../components/Eyebrow";
+import CtaBand from "../components/CtaBand";
+
+// Placeholder copy: replace with your own story.
+const APPROACH = [
+  {
+    title: "Natural light",
+    text: "We work with the light that's already there, so the images feel soft, warm and true to the moment.",
+  },
+  {
+    title: "Real moments",
+    text: "Little direction, lots of attention. We guide when it helps and step back when the moment speaks for itself.",
+  },
+  {
+    title: "Timeless edit",
+    text: "Honest colours and a calm, consistent style that will still feel like you in twenty years.",
+  },
+];
+
+export default function About() {
+  useDocumentTitle("About");
+
+  return (
+    <>
+      <PageHero
+        eyebrow="About"
+        title="About us."
+        intro="A small photography and film studio telling honest stories for weddings, families and brands."
+        image={PHOTOS[1]}
+      />
+
+      <section className="swiss pb-20 pt-20 md:pb-28 md:pt-28">
+        <div className="mx-auto grid max-w-[1500px] items-start gap-y-8 px-6 md:grid-cols-12 md:px-10">
+          <p className="text-[13px] uppercase tracking-[.18em] md:col-span-3">[ Our story ]</p>
+          <div className="md:col-span-7">
+            <p className="text-[clamp(1.75rem,3.4vw,3.1rem)] font-normal leading-[1.12] tracking-tight">
+              New Visuals started with a simple belief: the best pictures happen when people feel at
+              ease.
+            </p>
+            <div className="mt-10 grid gap-6 text-sm leading-relaxed text-[var(--mute)] md:grid-cols-2 md:gap-10">
+              <p>
+                This is placeholder text for your story. Tell visitors who you are, how you started
+                and what drives you. Keep it personal: people book a photographer they feel they
+                already know.
+              </p>
+              <p>
+                Mention where you work, how you like to collaborate and what clients can expect on
+                the day. A few warm, specific details say more than a long list of services.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <PhotoCollage />
+
+      <section className="swiss pb-20 pt-20 md:pb-28 md:pt-32">
+        <div className="mx-auto max-w-[1500px] px-6 md:px-10">
+          <Eyebrow>Our approach</Eyebrow>
+          <ol className="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
+            {APPROACH.map((item, i) => (
+              <li key={item.title} className="border-t pt-6" style={{ borderColor: "var(--line)" }}>
+                <span className="text-[11px] text-[var(--mute)]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 text-3xl font-medium tracking-tight md:text-4xl">
+                  {item.title}
+                </h3>
+                <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--mute)]">
+                  {item.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="swiss pb-20 md:pb-28" style={{ background: "var(--panel)" }}>
+        <div className="mx-auto max-w-[1500px] px-6 pt-16 md:px-10 md:pt-24">
+          <Eyebrow>What we do</Eyebrow>
+          <ul className="mt-8 border-b" style={{ borderColor: "var(--line)" }}>
+            {CATS.map((c) => (
+              <li key={c.id} className="border-t" style={{ borderColor: "var(--line)" }}>
+                <Link
+                  to={`/contact?service=${c.id}`}
+                  className="group grid items-baseline gap-3 py-6 transition hover:text-[var(--acc)] md:grid-cols-12 md:py-8"
+                >
+                  <span className="text-[clamp(2.4rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.045em] md:col-span-5">
+                    {c.t}.
+                  </span>
+                  <span className="text-sm leading-relaxed text-[var(--mute)] md:col-span-5">
+                    {c.text}
+                  </span>
+                  <span className="hidden justify-end transition group-hover:translate-x-1 md:col-span-2 md:flex">
+                    <Arrow />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}

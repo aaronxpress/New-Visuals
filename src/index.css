@@ -26,8 +26,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Jost", system-ui, sans-serif;
-  font-weight: 300;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-weight: 400;
   overflow-x: clip;
 }
 
@@ -43,13 +43,8 @@ summary {
   color: var(--accfg);
 }
 
-.serif {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 300;
-}
-
 .swiss {
-  font-family: "Inter Tight", "Jost", system-ui, sans-serif;
+  font-family: "Inter Tight", system-ui, sans-serif;
   font-weight: 400;
 }
 

@@ -7,6 +7,7 @@ import PageHero from "../components/PageHero";
 import PhotoCollage from "../components/PhotoCollage";
 import Eyebrow from "../components/Eyebrow";
 import CtaBand from "../components/CtaBand";
+import Reviews from "../components/Reviews";
 
 // Placeholder copy: replace with your own story.
 const APPROACH = [
@@ -25,14 +26,17 @@ const APPROACH = [
 ];
 
 export default function About() {
-  useDocumentTitle("About");
+  useDocumentTitle("About", {
+    description:
+      "Meet Maya, the photographer behind New Visuals Fotografie: relaxed, stress-free photo shoots with a warm approach and an eye for detail.",
+  });
 
   return (
     <>
       <PageHero
         eyebrow="About"
         title="About us."
-        intro="A small photography and film studio telling honest stories for weddings, families and brands."
+        intro="Photographer Maya and New Visuals Fotografie: relaxed shoots and honest, timeless photos for weddings, families and brands."
         image={PHOTOS[1]}
       />
 
@@ -41,18 +45,18 @@ export default function About() {
           <p className="text-[13px] uppercase tracking-[.18em] md:col-span-3">[ Our story ]</p>
           <div className="md:col-span-7">
             <p className="text-[clamp(1.75rem,3.4vw,3.1rem)] font-normal leading-[1.12] tracking-tight">
-              New Visuals started with a simple belief: the best pictures happen when people feel at
-              ease.
+              Hi, I'm Maya, founder of New Visuals Fotografie.
             </p>
             <div className="mt-10 grid gap-6 text-sm leading-relaxed text-[var(--mute)] md:grid-cols-2 md:gap-10">
               <p>
-                This is placeholder text for your story. Tell visitors who you are, how you started
-                and what drives you. Keep it personal: people book a photographer they feel they
-                already know.
+                My goal when we work together? To put you completely at ease and turn your shoot
+                into a fun, relaxed moment without any stress. A photo shoot doesn't have to feel
+                awkward at all.
               </p>
               <p>
-                Mention where you work, how you like to collaborate and what clients can expect on
-                the day. A few warm, specific details say more than a long list of services.
+                I guide you with a warm approach and an eye for detail, creating an atmosphere where
+                you can be completely yourself. That way every shoot becomes a beautiful,
+                unforgettable experience.
               </p>
             </div>
           </div>
@@ -89,7 +93,7 @@ export default function About() {
             {CATS.map((c) => (
               <li key={c.id} className="border-t" style={{ borderColor: "var(--line)" }}>
                 <Link
-                  to={`/contact?service=${c.id}`}
+                  to={`/${c.id}`}
                   className="group grid items-baseline gap-3 py-6 transition hover:text-[var(--acc)] md:grid-cols-12 md:py-8"
                 >
                   <span className="text-[clamp(2.4rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.045em] md:col-span-5">
@@ -107,6 +111,8 @@ export default function About() {
           </ul>
         </div>
       </section>
+
+      <Reviews />
 
       <CtaBand />
     </>

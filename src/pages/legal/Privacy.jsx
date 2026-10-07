@@ -63,6 +63,15 @@ export default function Privacy() {
           To show images of you in our portfolio or on social media: only with your consent (Art.
           6(1)(a)), which you can withdraw at any time.
         </li>
+        <li>
+          Showing the Calendly booking calendar: only with your consent. Booking a call is a step
+          you take before entering into a contract (Art. 6(1)(b)).
+        </li>
+        <li>
+          To send you our newsletter about mini sessions, offers and news: only if you tick the box
+          on our contact form and confirm via the email we send you (Art. 6(1)(a)). You can
+          unsubscribe at any time with the link in every newsletter.
+        </li>
         <li>Analytics or marketing cookies: only with your consent. We currently don't use any.</li>
       </ul>
       <p>We never sell your data and we don't use it for automated decision-making or profiling.</p>
@@ -74,7 +83,14 @@ export default function Privacy() {
       </p>
       <ul>
         <li>Website hosting: {SITE.hosting}</li>
-        <li>Email and form handling: [name of your email / form provider]</li>
+        <li>
+          Email delivery, contact management and newsletters: Brevo (Sendinblue SAS, France). Data
+          is processed in the European Union.
+        </li>
+        <li>
+          Appointment booking: Calendly LLC (United States), when you book a call through our
+          contact page. Calendly only loads after you allow it.
+        </li>
         <li>Online galleries and file delivery: [name of your gallery platform]</li>
         <li>Our accountant, for invoices and tax filings</li>
       </ul>
@@ -89,6 +105,7 @@ export default function Privacy() {
 
       <h2>6. How long we keep it</h2>
       <ul>
+        <li>Newsletter subscribers: until you unsubscribe.</li>
         <li>Inquiries that don't lead to a booking: up to 12 months after our last contact.</li>
         <li>
           Client files and invoices: as long as Belgian accounting and tax law requires (currently 7

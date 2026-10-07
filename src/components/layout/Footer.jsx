@@ -7,7 +7,9 @@ import { useConsent } from "../../lib/consent";
 const EXPLORE = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "Portfolio", to: "/#portfolio" },
+  { label: "Weddings", to: "/weddings" },
+  { label: "Family", to: "/family" },
+  { label: "Business", to: "/business" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -83,6 +85,16 @@ export default function Footer() {
                 <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" className={link}>
                   <Fb />
                   Facebook
+                </a>
+              </li>
+              <li className="pt-2">
+                <a
+                  href={SITE.reviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-white/55 underline-offset-4 transition hover:text-white hover:underline"
+                >
+                  Leave a Google review
                 </a>
               </li>
             </ul>

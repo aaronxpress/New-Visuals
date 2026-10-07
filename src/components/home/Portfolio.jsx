@@ -2,26 +2,18 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Arrow } from "../../icons";
 import { CATS } from "../../data";
-import { PHOTOS } from "../../assets";
+import { gallery } from "../../assets";
 import Eyebrow from "../Eyebrow";
 
 const ORDER = ["weddings", "family", "business"];
-// Which photo (index into PHOTOS) previews each discipline.
-const PREVIEW = { weddings: 3, family: 0, business: 4 };
+// Each discipline is previewed with the first photo of its gallery.
+const preview = (id) => gallery(id)[0].src;
 
 const title = (id) => CATS.find((c) => c.id === id).t;
 
-export default function Portfolio({ onPick }) {
+export default function Portfolio() {
   const [hovered, setHovered] = useState(null);
   const current = hovered || "weddings";
-
-  const choose = (id) => {
-    onPick(id);
-    setTimeout(
-      () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }),
-      60,
-    );
-  };
 
   const colour = (id) => {
     if (hovered === null) return "var(--ink)";
@@ -45,8 +37,8 @@ export default function Portfolio({ onPick }) {
           >
             {ORDER.map((id) => (
               <li key={id} className="border-t" style={{ borderColor: "var(--line)" }}>
-                <button
-                  onClick={() => choose(id)}
+                <Link
+                  to={`/${id}`}
                   onMouseEnter={() => setHovered(id)}
                   onFocus={() => setHovered(id)}
                   onBlur={() => setHovered(null)}
@@ -56,12 +48,12 @@ export default function Portfolio({ onPick }) {
                   <span className="flex items-center justify-between gap-4">
                     {title(id)}.
                     <img
-                      src={PHOTOS[PREVIEW[id]]}
+                      src={preview(id)}
                       alt=""
                       className="aspect-[4/5] h-[.8em] rounded-sm object-cover md:hidden"
                     />
                   </span>
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
@@ -71,7 +63,7 @@ export default function Portfolio({ onPick }) {
               {ORDER.map((id) => (
                 <img
                   key={id}
-                  src={PHOTOS[PREVIEW[id]]}
+                  src={preview(id)}
                   alt=""
                   className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
                   style={{ opacity: current === id ? 1 : 0 }}
@@ -92,7 +84,7 @@ export default function Portfolio({ onPick }) {
           <p className="text-[11px] text-[var(--mute)] md:col-span-2">The Studio</p>
           <p className="text-sm leading-relaxed md:col-span-4">
             Weddings, families and brands told in one quiet, natural visual language. Choose a
-            discipline to start an inquiry for it.
+            discipline to see the work.
           </p>
           <p className="mt-4 text-[11px] text-[var(--mute)] md:col-span-2 md:mt-0">Inquire</p>
           <div className="md:col-span-4">

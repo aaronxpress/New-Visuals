@@ -14,6 +14,14 @@ const STORED = [
     category: "Strictly necessary",
     duration: "6 months",
   },
+  {
+    name: "Calendly cookies",
+    type: "Third-party cookies",
+    purpose:
+      "Set by Calendly when you choose to show the booking calendar on the contact page. See Calendly's own cookie policy.",
+    category: "External media",
+    duration: "Set by Calendly",
+  },
 ];
 
 export default function Cookies() {
@@ -34,8 +42,9 @@ export default function Cookies() {
       <h2>2. What we use</h2>
       <p>
         We keep this to a minimum. We don't currently use any analytics, advertising or tracking
-        cookies. Our fonts and hero video are hosted on our own site, so no data is sent to third
-        parties like Google when you browse.
+        cookies. The only third-party service is the Calendly booking calendar on our contact page,
+        which only loads after you allow it. Our fonts and hero video are hosted on our own site, so
+        no data is sent to third parties like Google when you browse.
       </p>
       <div className="-mx-6 overflow-x-auto px-6 md:mx-0 md:px-0">
         <table>

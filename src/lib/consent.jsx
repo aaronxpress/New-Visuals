@@ -3,8 +3,9 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 // Cookie consent, stored on the visitor's device. Choices expire after six months so visitors are
 // asked again, and bumping VERSION re-asks everyone (e.g. after adding analytics).
 // To load an analytics or marketing script later, check useConsent().consent?.analytics first.
+// "external" covers embedded third-party content such as the Calendly booking calendar.
 const KEY = "nv-consent";
-const VERSION = 1;
+const VERSION = 2;
 const MAX_AGE = 1000 * 60 * 60 * 24 * 182;
 
 const ConsentContext = createContext(null);
@@ -29,6 +30,7 @@ export function ConsentProvider({ children }) {
       necessary: true,
       analytics: Boolean(choices.analytics),
       marketing: Boolean(choices.marketing),
+      external: Boolean(choices.external),
       version: VERSION,
       date: new Date().toISOString(),
     };

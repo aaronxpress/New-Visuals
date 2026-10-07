@@ -6,7 +6,6 @@ import { Logo } from "../Logo";
 const NAV = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "Portfolio", to: "/#portfolio" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -81,7 +80,7 @@ export default function Header() {
 
       {open && (
         <nav
-          className="flex flex-col gap-4 border-t px-6 py-6 md:hidden"
+          className="flex max-h-[calc(100svh-72px)] flex-col gap-3 overflow-y-auto border-t px-6 py-6 md:hidden"
           style={{ background: "var(--bg)", borderColor: "var(--line)" }}
           aria-label="Mobile"
         >

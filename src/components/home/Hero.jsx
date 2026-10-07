@@ -1,8 +1,9 @@
+import { Link } from "react-router-dom";
 import { Logo } from "../Logo";
 import { CATS } from "../../data";
 import { HERO_POSTER, HERO_VIDEO } from "../../assets";
 
-// Colour wash over the video, changed by the discipline buttons.
+// Colour wash over the video, changed by hovering the discipline buttons.
 const TINT = {
   weddings: "rgba(60,40,25,.12)",
   family: "rgba(114,54,54,.14)",
@@ -11,12 +12,7 @@ const TINT = {
 
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
-export default function Hero({ mood, onPick }) {
-  const choose = (id) => {
-    onPick(id);
-    setTimeout(() => scrollTo("portfolio"), 60);
-  };
-
+export default function Hero({ mood, onMood }) {
   return (
     <section className="relative flex h-[100svh] min-h-[620px] items-center justify-center overflow-hidden bg-[#1c1610] text-white">
       <video
@@ -57,13 +53,15 @@ export default function Hero({ mood, onPick }) {
           aria-label="Disciplines"
         >
           {CATS.map((c) => (
-            <button
+            <Link
               key={c.id}
-              onClick={() => choose(c.id)}
+              to={`/${c.id}`}
+              onMouseEnter={() => onMood(c.id)}
+              onFocus={() => onMood(c.id)}
               className="rounded-full border border-white/35 bg-white/[.06] px-5 py-3 text-[11px] uppercase tracking-[.2em] text-white/90 backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white hover:text-black md:px-7 md:text-xs md:tracking-[.3em]"
             >
               {c.t}
-            </button>
+            </Link>
           ))}
         </nav>
       </div>

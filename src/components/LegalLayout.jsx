@@ -12,7 +12,7 @@ const PAGES = [
 
 // Shared layout for the legal pages: title, side menu and readable body text.
 export default function LegalLayout({ title, intro, children }) {
-  useDocumentTitle(title);
+  useDocumentTitle(title, { description: `${title} of New Visuals Fotografie.` });
 
   return (
     <section className="swiss pb-24 pt-32 md:pb-32 md:pt-44">

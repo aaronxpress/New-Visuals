@@ -14,13 +14,17 @@ import "./index.css";
 
 import App from "./App";
 import { ConsentProvider } from "./lib/consent";
+import ErrorBoundary from "./components/ErrorBoundary";
+import ErrorPage from "./pages/ErrorPage";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-      <ConsentProvider>
-        <App />
-      </ConsentProvider>
+      <ErrorBoundary fallback={<ErrorPage />}>
+        <ConsentProvider>
+          <App />
+        </ConsentProvider>
+      </ErrorBoundary>
     </BrowserRouter>
   </React.StrictMode>,
 );

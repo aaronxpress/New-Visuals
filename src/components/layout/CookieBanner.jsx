@@ -10,6 +10,11 @@ const CATEGORIES = [
     locked: true,
   },
   {
+    id: "external",
+    title: "External media",
+    text: "Loads the Calendly booking calendar on the contact page. Calendly may set its own cookies.",
+  },
+  {
     id: "analytics",
     title: "Analytics",
     text: "Anonymous statistics that help us understand how the site is used. Not in use yet.",
@@ -29,12 +34,16 @@ const outline = `${btn} border border-[var(--ink)] hover:border-[var(--acc)] hov
 export default function CookieBanner() {
   const { consent, decided, save, settingsOpen, closeSettings } = useConsent();
   const [custom, setCustom] = useState(false);
-  const [choices, setChoices] = useState({ analytics: false, marketing: false });
+  const [choices, setChoices] = useState({ external: false, analytics: false, marketing: false });
 
   useEffect(() => {
     if (settingsOpen) {
       setCustom(true);
-      setChoices({ analytics: !!consent?.analytics, marketing: !!consent?.marketing });
+      setChoices({
+        external: !!consent?.external,
+        analytics: !!consent?.analytics,
+        marketing: !!consent?.marketing,
+      });
     }
   }, [settingsOpen, consent]);
 
@@ -61,8 +70,8 @@ export default function CookieBanner() {
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--mute)]">
           We only use what's needed to run this site. With your permission we may later add
-          analytics or marketing cookies. You can change your choice at any time via "Cookie
-          settings" in the footer. Read our{" "}
+          analytics or marketing cookies, and the booking calendar uses Calendly. You can change
+          your choice at any time via "Cookie settings" in the footer. Read our{" "}
           <Link to="/cookies" className="underline hover:text-[var(--acc)]">
             cookie policy
           </Link>{" "}
@@ -131,10 +140,16 @@ export default function CookieBanner() {
               Customise
             </button>
           )}
-          <button onClick={() => save({ analytics: false, marketing: false })} className={solid}>
+          <button
+            onClick={() => save({ external: false, analytics: false, marketing: false })}
+            className={solid}
+          >
             Reject all
           </button>
-          <button onClick={() => save({ analytics: true, marketing: true })} className={solid}>
+          <button
+            onClick={() => save({ external: true, analytics: true, marketing: true })}
+            className={solid}
+          >
             Accept all
           </button>
         </div>

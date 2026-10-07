@@ -6,6 +6,7 @@ import { Fb, Insta, Plus } from "../icons";
 import useDocumentTitle from "../lib/useDocumentTitle";
 import PageHero from "../components/PageHero";
 import ContactForm from "../components/ContactForm";
+import BookingCalendar from "../components/BookingCalendar";
 import Eyebrow from "../components/Eyebrow";
 
 // Placeholder questions: replace with the ones clients actually ask.
@@ -25,9 +26,14 @@ const FAQ = [
 ];
 
 export default function Contact() {
-  useDocumentTitle("Contact");
+  useDocumentTitle("Contact", {
+    description:
+      "Get in touch with New Visuals Fotografie for your wedding, family, newborn or business shoot, or book a themed mini session online.",
+  });
   const [params] = useSearchParams();
   const service = CATS.find((c) => c.id === params.get("service"))?.t;
+  const pkg = params.get("package");
+  const message = pkg ? `Hi! I'm interested in the ${pkg} package.` : undefined;
 
   const details = [
     { label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
@@ -88,10 +94,12 @@ export default function Contact() {
           </div>
 
           <div className="-mx-2 md:col-span-8 md:mx-0">
-            <ContactForm service={service} />
+            <ContactForm service={service} message={message} />
           </div>
         </div>
       </section>
+
+      <BookingCalendar />
 
       <section
         className="swiss border-t pb-24 pt-16 md:pb-32 md:pt-24"

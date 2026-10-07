@@ -1,5 +1,6 @@
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import { stripLang, useLang } from "../../lib/i18n";
+import { rememberLanguage } from "../../lib/useLanguageRedirect";
 
 // "NL | EN" toggle: links to the same page in the other language.
 export default function LanguageSwitch({ className = "" }) {
@@ -18,6 +19,7 @@ export default function LanguageSwitch({ className = "" }) {
           {i > 0 && <span className="opacity-30">|</span>}
           <RouterLink
             to={href[code]}
+            onClick={() => rememberLanguage(code)}
             hrefLang={code}
             lang={code}
             aria-current={lang === code ? "true" : undefined}

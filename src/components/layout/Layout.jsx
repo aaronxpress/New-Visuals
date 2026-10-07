@@ -8,10 +8,12 @@ import ErrorBoundary from "../ErrorBoundary";
 import ErrorPage from "../../pages/ErrorPage";
 import { LangProvider } from "../../lib/i18n";
 import useReveal from "../../lib/useReveal";
+import useLanguageRedirect from "../../lib/useLanguageRedirect";
 
 export default function Layout({ lang }) {
   const { pathname } = useLocation();
   useReveal();
+  useLanguageRedirect(lang);
 
   useEffect(() => {
     document.documentElement.lang = lang;

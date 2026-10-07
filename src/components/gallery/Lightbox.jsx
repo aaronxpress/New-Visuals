@@ -1,8 +1,10 @@
 import { useEffect, useRef } from "react";
 import { ArrowLeft, Arrow, X } from "../../icons";
+import { useT } from "../../lib/i18n";
 
 // Full-screen photo viewer: arrow keys / swipe to browse, Esc or the cross to close.
 export default function Lightbox({ images, index, onChange, onClose }) {
+  const t = useT();
   const touchX = useRef(null);
   const count = images.length;
   const go = (step) => onChange((index + step + count) % count);
@@ -37,7 +39,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Photo viewer"
+      aria-label={t({ en: "Photo viewer", nl: "Fotoweergave" })}
       className="swiss fixed inset-0 z-[60] flex flex-col bg-[#0d0b0a]/95 text-white backdrop-blur-sm"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={onTouchEnd}
@@ -50,7 +52,11 @@ export default function Lightbox({ images, index, onChange, onClose }) {
         <span className="tabular-nums text-white/60">
           {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
         </span>
-        <button onClick={onClose} aria-label="Close" className={control}>
+        <button
+          onClick={onClose}
+          aria-label={t({ en: "Close", nl: "Sluiten" })}
+          className={control}
+        >
           <X />
         </button>
       </div>
@@ -72,7 +78,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
             e.stopPropagation();
             go(-1);
           }}
-          aria-label="Previous photo"
+          aria-label={t({ en: "Previous photo", nl: "Vorige foto" })}
           className={`${control} absolute left-4 top-1/2 hidden -translate-y-1/2 md:grid`}
         >
           <ArrowLeft />
@@ -82,7 +88,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
             e.stopPropagation();
             go(1);
           }}
-          aria-label="Next photo"
+          aria-label={t({ en: "Next photo", nl: "Volgende foto" })}
           className={`${control} absolute right-4 top-1/2 hidden -translate-y-1/2 md:grid`}
         >
           <Arrow />

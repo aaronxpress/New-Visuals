@@ -1,13 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://newvisualsfotografie.com/</loc></url>
-  <url><loc>https://newvisualsfotografie.com/about</loc></url>
-  <url><loc>https://newvisualsfotografie.com/weddings</loc></url>
-  <url><loc>https://newvisualsfotografie.com/family</loc></url>
-  <url><loc>https://newvisualsfotografie.com/business</loc></url>
-  <url><loc>https://newvisualsfotografie.com/contact</loc></url>
-  <url><loc>https://newvisualsfotografie.com/privacy</loc></url>
-  <url><loc>https://newvisualsfotografie.com/cookies</loc></url>
-  <url><loc>https://newvisualsfotografie.com/terms</loc></url>
-  <url><loc>https://newvisualsfotografie.com/legal-notice</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://newvisualsfotografie.com/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/about"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/about"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/weddings</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/weddings"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/weddings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/weddings"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en/weddings</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/weddings"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/weddings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/weddings"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/family</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/family"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/family"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/family"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en/family</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/family"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/family"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/family"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/business</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/business"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/business"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/business"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en/business</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/business"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/business"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/business"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/contact"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/contact"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/cookies"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/cookies"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/cookies"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/cookies"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/terms"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/terms"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/legal-notice"/>
+  </url>
+  <url>
+    <loc>https://newvisualsfotografie.com/en/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://newvisualsfotografie.com/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newvisualsfotografie.com/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newvisualsfotografie.com/legal-notice"/>
+  </url>
 </urlset>

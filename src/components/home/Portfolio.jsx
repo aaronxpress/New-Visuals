@@ -1,19 +1,19 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { Arrow } from "../../icons";
-import { CATS } from "../../data";
+import { catById } from "../../data";
 import { gallery } from "../../assets";
+import { Link, useT } from "../../lib/i18n";
 import Eyebrow from "../Eyebrow";
 
 const ORDER = ["weddings", "family", "business"];
 // Each discipline is previewed with the first photo of its gallery.
 const preview = (id) => gallery(id)[0].src;
 
-const title = (id) => CATS.find((c) => c.id === id).t;
-
 export default function Portfolio() {
+  const t = useT();
   const [hovered, setHovered] = useState(null);
   const current = hovered || "weddings";
+  const title = (id) => t(catById(id).t);
 
   const colour = (id) => {
     if (hovered === null) return "var(--ink)";
@@ -35,8 +35,13 @@ export default function Portfolio() {
             style={{ borderColor: "var(--line)" }}
             onMouseLeave={() => setHovered(null)}
           >
-            {ORDER.map((id) => (
-              <li key={id} className="border-t" style={{ borderColor: "var(--line)" }}>
+            {ORDER.map((id, i) => (
+              <li
+                key={id}
+                data-reveal
+                className="border-t"
+                style={{ borderColor: "var(--line)", "--reveal-delay": `${i * 110}ms` }}
+              >
                 <Link
                   to={`/${id}`}
                   onMouseEnter={() => setHovered(id)}
@@ -58,41 +63,55 @@ export default function Portfolio() {
             ))}
           </ul>
 
-          <div className="hidden md:col-span-4 md:block">
+          <div
+            data-reveal
+            className="hidden md:col-span-4 md:block"
+            style={{ "--reveal-delay": "200ms" }}
+          >
             <div className="relative ml-auto aspect-[4/5] w-full max-w-[360px] overflow-hidden">
               {ORDER.map((id) => (
                 <img
                   key={id}
                   src={preview(id)}
                   alt=""
-                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
-                  style={{ opacity: current === id ? 1 : 0 }}
+                  className="absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700"
+                  style={{
+                    opacity: current === id ? 1 : 0,
+                    transform: current === id ? "scale(1)" : "scale(1.04)",
+                  }}
                 />
               ))}
             </div>
             <p className="ml-auto mt-3 flex max-w-[360px] justify-between text-[11px] text-[var(--mute)]">
-              <span>Selected work</span>
+              <span>{t({ en: "Selected work", nl: "Geselecteerd werk" })}</span>
               <span>{title(current)}</span>
             </p>
           </div>
         </div>
 
         <div
+          data-reveal
           className="mt-12 grid gap-x-8 gap-y-3 border-t py-6 md:mt-24 md:grid-cols-12"
           style={{ borderColor: "var(--line)" }}
         >
-          <p className="text-[11px] text-[var(--mute)] md:col-span-2">The Studio</p>
-          <p className="text-sm leading-relaxed md:col-span-4">
-            Weddings, families and brands told in one quiet, natural visual language. Choose a
-            discipline to see the work.
+          <p className="text-[11px] text-[var(--mute)] md:col-span-2">
+            {t({ en: "The Studio", nl: "De studio" })}
           </p>
-          <p className="mt-4 text-[11px] text-[var(--mute)] md:col-span-2 md:mt-0">Inquire</p>
+          <p className="text-sm leading-relaxed md:col-span-4">
+            {t({
+              en: "Weddings, families and brands told in one quiet, natural visual language. Choose a discipline to see the work.",
+              nl: "Huwelijken, gezinnen en bedrijven, verteld in één rustige, natuurlijke beeldtaal. Kies een categorie om het werk te bekijken.",
+            })}
+          </p>
+          <p className="mt-4 text-[11px] text-[var(--mute)] md:col-span-2 md:mt-0">
+            {t({ en: "Inquire", nl: "Aanvragen" })}
+          </p>
           <div className="md:col-span-4">
             <Link
               to="/contact"
               className="group inline-flex items-center gap-2 rounded-full border border-[var(--ink)] px-6 py-3 text-sm transition hover:border-[var(--acc)] hover:bg-[var(--acc)] hover:text-[var(--accfg)]"
             >
-              Start an inquiry
+              {t({ en: "Start an inquiry", nl: "Start je aanvraag" })}
               <span className="transition group-hover:translate-x-1">
                 <Arrow />
               </span>

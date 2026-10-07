@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { REVIEWS } from "../reviews";
 import { SITE } from "../config/site";
 import { Arrow, ArrowLeft } from "../icons";
+import { useT } from "../lib/i18n";
 import Eyebrow from "./Eyebrow";
 
 function GoogleMark() {
@@ -25,6 +26,7 @@ function GoogleMark() {
 }
 
 function ReviewCard({ review }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const long = review.text.length > 220;
 
@@ -38,12 +40,14 @@ function ReviewCard({ review }) {
           onClick={() => setOpen(!open)}
           className="mt-2 self-start text-xs text-[var(--mute)] underline underline-offset-4 hover:text-[var(--acc)]"
         >
-          {open ? "Show less" : "Read more"}
+          {open
+            ? t({ en: "Show less", nl: "Minder tonen" })
+            : t({ en: "Read more", nl: "Lees meer" })}
         </button>
       )}
       <figcaption className="mt-auto pt-6">
         <span className="block text-sm">{review.name}</span>
-        {review.shoot && <span className="text-[11px] text-[var(--mute)]">{review.shoot}</span>}
+        {review.shoot && <span className="text-[11px] text-[var(--mute)]">{t(review.shoot)}</span>}
       </figcaption>
     </figure>
   );
@@ -51,6 +55,7 @@ function ReviewCard({ review }) {
 
 // Compact row of review cards, scrollable sideways, with a subtle Google review link.
 export default function Reviews() {
+  const t = useT();
   const track = useRef(null);
   const scroll = (dir) =>
     track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.9, behavior: "smooth" });
@@ -62,14 +67,14 @@ export default function Reviews() {
     <section
       className="swiss border-t py-16 md:py-20"
       style={{ borderColor: "var(--line)" }}
-      aria-label="Client reviews"
+      aria-label={t({ en: "Client reviews", nl: "Reviews van klanten" })}
     >
       <div className="mx-auto max-w-[1500px] px-6 md:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Eyebrow>Reviews</Eyebrow>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.2rem)] font-medium leading-none tracking-[-0.045em]">
-              Kind words.
+              {t({ en: "Kind words.", nl: "Lieve woorden." })}
             </h2>
           </div>
           <div className="flex items-center gap-3">
@@ -80,11 +85,11 @@ export default function Reviews() {
               className="mr-2 inline-flex items-center gap-2 text-xs text-[var(--mute)] transition hover:text-[var(--acc)]"
             >
               <GoogleMark />
-              Leave a Google review
+              {t({ en: "Leave a Google review", nl: "Laat een Google-review achter" })}
             </a>
             <button
               onClick={() => scroll(-1)}
-              aria-label="Previous reviews"
+              aria-label={t({ en: "Previous reviews", nl: "Vorige reviews" })}
               className={control}
               style={{ borderColor: "var(--line)" }}
             >
@@ -92,7 +97,7 @@ export default function Reviews() {
             </button>
             <button
               onClick={() => scroll(1)}
-              aria-label="More reviews"
+              aria-label={t({ en: "More reviews", nl: "Meer reviews" })}
               className={control}
               style={{ borderColor: "var(--line)" }}
             >
@@ -103,13 +108,15 @@ export default function Reviews() {
 
         <ul
           ref={track}
-          className="-mx-6 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth scroll-pl-6 px-6 pb-2 md:scroll-pl-0 md:mx-0 md:gap-8 md:px-0"
+          className="-mx-6 mt-10 flex snap-x snap-mandatory scroll-pl-6 gap-6 overflow-x-auto scroll-smooth px-6 pb-2 md:mx-0 md:scroll-pl-0 md:gap-8 md:px-0"
           style={{ scrollbarWidth: "none" }}
         >
-          {REVIEWS.map((review) => (
+          {REVIEWS.map((review, i) => (
             <li
               key={review.name}
+              data-reveal
               className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-4rem)/3)]"
+              style={{ "--reveal-delay": `${Math.min(i, 3) * 110}ms` }}
             >
               <ReviewCard review={review} />
             </li>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useT } from "../../lib/i18n";
 import Lightbox from "./Lightbox";
 
 // Editorial collage: a repeating rhythm of large, small and offset frames on a 12-column grid.
@@ -19,20 +20,24 @@ const MOBILE = [
 ];
 
 export default function GalleryGrid({ images }) {
+  const t = useT();
   const [open, setOpen] = useState(null);
+  const shown = images.map((image) => ({ ...image, alt: t(image.alt) }));
 
   return (
     <>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-x-8 md:gap-y-16">
-        {images.map((image, i) => (
+        {shown.map((image, i) => (
           <li
             key={`${image.src}-${i}`}
+            data-reveal
             className={`${MOBILE[i % MOBILE.length]} ${DESKTOP[i % DESKTOP.length]}`}
+            style={{ "--reveal-delay": `${(i % 2) * 120}ms` }}
           >
             <button
               onClick={() => setOpen(i)}
               className="group block h-full w-full overflow-hidden"
-              aria-label={`Open photo ${i + 1}: ${image.alt}`}
+              aria-label={`${t({ en: "Open photo", nl: "Open foto" })} ${i + 1}: ${image.alt}`}
             >
               <img
                 src={image.src}
@@ -46,7 +51,7 @@ export default function GalleryGrid({ images }) {
       </ul>
 
       {open !== null && (
-        <Lightbox images={images} index={open} onChange={setOpen} onClose={() => setOpen(null)} />
+        <Lightbox images={shown} index={open} onChange={setOpen} onClose={() => setOpen(null)} />
       )}
     </>
   );

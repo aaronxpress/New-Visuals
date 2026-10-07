@@ -89,6 +89,7 @@ export default async function handler(req, res) {
     heard: clean(body.heard, 80),
     message: clean(body.message, 5000),
     newsletter: body.newsletter === true,
+    lang: body.lang === "en" ? "en" : "nl",
   };
 
   if (!data.first || !/^\S+@\S+\.\S+$/.test(data.email) || !data.message) {
@@ -109,6 +110,7 @@ export default async function handler(req, res) {
     ["Date or period", data.date],
     ["Location", data.location],
     ["Found us via", data.heard],
+    ["Language", data.lang === "en" ? "English" : "Dutch"],
     ["Newsletter", data.newsletter ? "Yes, opted in (double opt-in email sent)" : "No"],
     ["Message", data.message],
   ];
@@ -144,8 +146,8 @@ export default async function handler(req, res) {
       to: [{ email: data.email, name }],
       replyTo: { email: env("MAIL_TO"), name: sender.name },
       tags: ["website-confirmation"],
-      ...(confirmTemplate
-        ? // The client edits this email in Brevo → Templates; we only fill in the details.
+      ...(confirmTemplate && data.lang === "nl"
+        ? // Dutch visitors: the client edits this email in Brevo → Templates; we fill in the details.
           {
             templateId: confirmTemplate,
             params: {
@@ -156,7 +158,7 @@ export default async function handler(req, res) {
               MESSAGE: data.message,
             },
           }
-        : // Fallback when no template is set.
+        : // English visitors (or no template set): built-in English email.
           {
             sender,
             subject: "Thanks for your message",

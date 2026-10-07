@@ -1,17 +1,21 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Menu, X } from "../../icons";
 import { Logo } from "../Logo";
+import { Link, NavLink, stripLang, useT } from "../../lib/i18n";
+import LanguageSwitch from "./LanguageSwitch";
 
+// Contact is the red button on the right (and the last item in the mobile menu).
 const NAV = [
-  { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
-  { label: "Contact", to: "/contact" },
+  { label: { en: "Home", nl: "Home" }, to: "/" },
+  { label: { en: "About", nl: "Over ons" }, to: "/about" },
 ];
 
 export default function Header() {
+  const t = useT();
   const { pathname, hash } = useLocation();
-  const isHome = pathname === "/";
+  const path = stripLang(pathname);
+  const isHome = path === "/";
   const [open, setOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
 
@@ -26,7 +30,7 @@ export default function Header() {
   useEffect(() => setOpen(false), [pathname, hash]);
 
   const show = !isHome || pastHero || open;
-  const isActive = (to) => (to === "/" ? isHome && !hash : `${pathname}${hash}` === to);
+  const isActive = (to) => (to === "/" ? isHome && !hash : `${path}${hash}` === to);
 
   return (
     <header
@@ -49,23 +53,24 @@ export default function Header() {
         <nav className="hidden gap-9 text-sm md:flex" aria-label="Main">
           {NAV.map(({ label, to }) => (
             <NavLink
-              key={label}
+              key={to}
               to={to}
               className="transition hover:text-[var(--acc)]"
               style={{ opacity: isActive(to) ? 1 : 0.7 }}
               aria-current={isActive(to) ? "page" : undefined}
             >
-              {label}
+              {t(label)}
             </NavLink>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
+          <LanguageSwitch className="hidden md:flex" />
           <Link
             to="/contact"
             className="hidden rounded-full bg-[var(--acc)] px-6 py-2.5 text-sm text-[var(--accfg)] transition hover:opacity-90 sm:inline-block"
           >
-            Inquire
+            Contact
           </Link>
           <button
             className="-mr-3 p-3 md:hidden"
@@ -85,13 +90,14 @@ export default function Header() {
           aria-label="Mobile"
         >
           {NAV.map(({ label, to }) => (
-            <Link key={label} to={to} className="serif text-4xl">
-              {label}
+            <Link key={to} to={to} className="text-3xl font-normal tracking-tight">
+              {t(label)}
             </Link>
           ))}
-          <Link to="/contact" className="serif text-4xl text-[var(--acc)]">
-            Inquire
+          <Link to="/contact" className="text-3xl font-normal tracking-tight text-[var(--acc)]">
+            Contact
           </Link>
+          <LanguageSwitch className="mt-4 text-sm" />
         </nav>
       )}
     </header>

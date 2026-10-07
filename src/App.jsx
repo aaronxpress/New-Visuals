@@ -11,22 +11,30 @@ import LegalNotice from "./pages/legal/LegalNotice";
 import NewsletterConfirmed from "./pages/NewsletterConfirmed";
 import NotFound from "./pages/NotFound";
 
+// The same pages exist twice: Dutch at "/about", English at "/en/about".
+const pages = (prefix) => [
+  <Route key={`${prefix}home`} index element={<Home />} />,
+  <Route key={`${prefix}about`} path="about" element={<About />} />,
+  ...["weddings", "family", "business"].map((id) => (
+    <Route key={`${prefix}${id}`} path={id} element={<Gallery key={id} category={id} />} />
+  )),
+  <Route key={`${prefix}contact`} path="contact" element={<Contact />} />,
+  <Route key={`${prefix}privacy`} path="privacy" element={<Privacy />} />,
+  <Route key={`${prefix}cookies`} path="cookies" element={<Cookies />} />,
+  <Route key={`${prefix}terms`} path="terms" element={<Terms />} />,
+  <Route key={`${prefix}legal`} path="legal-notice" element={<LegalNotice />} />,
+  <Route key={`${prefix}nl`} path="newsletter-confirmed" element={<NewsletterConfirmed />} />,
+  <Route key={`${prefix}404`} path="*" element={<NotFound />} />,
+];
+
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="about" element={<About />} />
-        <Route path="weddings" element={<Gallery key="weddings" category="weddings" />} />
-        <Route path="family" element={<Gallery key="family" category="family" />} />
-        <Route path="business" element={<Gallery key="business" category="business" />} />
-        <Route path="contact" element={<Contact />} />
-        <Route path="privacy" element={<Privacy />} />
-        <Route path="cookies" element={<Cookies />} />
-        <Route path="terms" element={<Terms />} />
-        <Route path="legal-notice" element={<LegalNotice />} />
-        <Route path="newsletter-confirmed" element={<NewsletterConfirmed />} />
-        <Route path="*" element={<NotFound />} />
+      <Route path="/en" element={<Layout lang="en" />}>
+        {pages("en-")}
+      </Route>
+      <Route path="/" element={<Layout lang="nl" />}>
+        {pages("nl-")}
       </Route>
     </Routes>
   );

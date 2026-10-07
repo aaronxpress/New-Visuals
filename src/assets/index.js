@@ -8,11 +8,20 @@ import contactBg from "./photos/contact-bg.jpg";
 // Order matters: the collage and portfolio previews pick photos by index.
 export const PHOTOS = [newborn, bouquet, ringRose, ringsHands, phone];
 export const PHOTO_ALTS = [
-  "Newborn asleep in his father's arms",
-  "Pastel wedding bouquet with rings",
-  "Engagement ring resting in a white rose",
-  "Wedding rings on the bride and groom's hands",
-  "Hands holding a phone with a studio's Instagram open",
+  {
+    en: "Newborn asleep in his father's arms",
+    nl: "Pasgeboren baby slapend in de armen van zijn papa",
+  },
+  { en: "Pastel wedding bouquet with rings", nl: "Pastelkleurig bruidsboeket met ringen" },
+  { en: "Engagement ring resting in a white rose", nl: "Verlovingsring in een witte roos" },
+  {
+    en: "Wedding rings on the bride and groom's hands",
+    nl: "Trouwringen aan de handen van het bruidspaar",
+  },
+  {
+    en: "Hands holding a phone with a studio's Instagram open",
+    nl: "Handen met een gsm waarop Instagram openstaat",
+  },
 ];
 
 export const CONTACT_BG = contactBg;
@@ -69,8 +78,20 @@ const FOLDERS = {
 // Until a folder has photos, its page previews the layout with the site's existing photos.
 const SAMPLES = [
   ...PHOTOS.map((src, k) => ({ src, alt: PHOTO_ALTS[k] })),
-  { src: contactBg, alt: "Black and white detail of flowers and a wedding dress" },
-  { src: HERO_POSTER, alt: "Florist arranging flowers in a bright room" },
+  {
+    src: contactBg,
+    alt: {
+      en: "Black and white detail of flowers and a wedding dress",
+      nl: "Zwart-wit detail van bloemen en een trouwjurk",
+    },
+  },
+  {
+    src: HERO_POSTER,
+    alt: {
+      en: "Florist arranging flowers in a bright room",
+      nl: "Bloemiste schikt bloemen in een lichte kamer",
+    },
+  },
 ];
 const SAMPLE_ORDER = {
   weddings: [3, 1, 5, 2, 6, 0, 4],

@@ -1,29 +1,31 @@
-import { Link } from "react-router-dom";
 import { Fb, Insta, Mail } from "../../icons";
 import { SmallLogo } from "../Logo";
 import { SITE } from "../../config/site";
 import { useConsent } from "../../lib/consent";
+import { Link, useT } from "../../lib/i18n";
+import LanguageSwitch from "./LanguageSwitch";
 
 const EXPLORE = [
-  { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
-  { label: "Weddings", to: "/weddings" },
-  { label: "Family", to: "/family" },
-  { label: "Business", to: "/business" },
-  { label: "Contact", to: "/contact" },
+  { label: { en: "Home", nl: "Home" }, to: "/" },
+  { label: { en: "About", nl: "Over ons" }, to: "/about" },
+  { label: { en: "Weddings", nl: "Huwelijk" }, to: "/weddings" },
+  { label: { en: "Family", nl: "Familie" }, to: "/family" },
+  { label: { en: "Business", nl: "Zakelijk" }, to: "/business" },
+  { label: { en: "Contact", nl: "Contact" }, to: "/contact" },
 ];
 
 const LEGAL = [
-  { label: "Privacy policy", to: "/privacy" },
-  { label: "Cookie policy", to: "/cookies" },
-  { label: "Terms of use", to: "/terms" },
-  { label: "Legal notice", to: "/legal-notice" },
+  { label: { en: "Privacy policy", nl: "Privacybeleid" }, to: "/privacy" },
+  { label: { en: "Cookie policy", nl: "Cookiebeleid" }, to: "/cookies" },
+  { label: { en: "Terms of use", nl: "Gebruiksvoorwaarden" }, to: "/terms" },
+  { label: { en: "Legal notice", nl: "Juridische informatie" }, to: "/legal-notice" },
 ];
 
 const link = "inline-flex items-center gap-2 transition hover:text-[#e0a0a0]";
 const heading = "mb-4 text-[11px] text-white/45";
 
 export default function Footer() {
+  const t = useT();
   const { openSettings } = useConsent();
 
   return (
@@ -38,17 +40,20 @@ export default function Footer() {
               <SmallLogo className="h-14 w-auto md:h-[4.5rem]" />
             </Link>
             <p className="mt-5 max-w-xs text-sm text-white/60">
-              {SITE.tagline} for weddings, families and brands.
+              {t({
+                en: "Photography & film for weddings, families and brands.",
+                nl: "Fotografie & film voor huwelijken, families en bedrijven.",
+              })}
             </p>
           </div>
 
           <div className="text-sm md:col-span-2">
-            <p className={heading}>Explore</p>
+            <p className={heading}>{t({ en: "Explore", nl: "Ontdek" })}</p>
             <ul className="space-y-3">
               {EXPLORE.map(({ label, to }) => (
-                <li key={label}>
+                <li key={to}>
                   <Link to={to} className={link}>
-                    {label}
+                    {t(label)}
                   </Link>
                 </li>
               ))}
@@ -73,7 +78,7 @@ export default function Footer() {
           </div>
 
           <div className="text-sm md:col-span-3">
-            <p className={heading}>Follow</p>
+            <p className={heading}>{t({ en: "Follow", nl: "Volg ons" })}</p>
             <ul className="space-y-3">
               <li>
                 <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={link}>
@@ -94,7 +99,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="text-xs text-white/55 underline-offset-4 transition hover:text-white hover:underline"
                 >
-                  Leave a Google review
+                  {t({ en: "Leave a Google review", nl: "Laat een Google-review achter" })}
                 </a>
               </li>
             </ul>
@@ -102,23 +107,28 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-6 text-xs text-white/55 md:mt-16">
-          <ul className="flex flex-wrap gap-x-6 gap-y-3">
-            {LEGAL.map(({ label, to }) => (
-              <li key={label}>
-                <Link to={to} className="transition hover:text-white">
-                  {label}
-                </Link>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <ul className="flex flex-wrap gap-x-6 gap-y-3">
+              {LEGAL.map(({ label, to }) => (
+                <li key={to}>
+                  <Link to={to} className="transition hover:text-white">
+                    {t(label)}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <button onClick={openSettings} className="transition hover:text-white">
+                  {t({ en: "Cookie settings", nl: "Cookie-instellingen" })}
+                </button>
               </li>
-            ))}
-            <li>
-              <button onClick={openSettings} className="transition hover:text-white">
-                Cookie settings
-              </button>
-            </li>
-          </ul>
+            </ul>
+            <LanguageSwitch className="text-white" />
+          </div>
           <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row">
             <span>
-              © {new Date().getFullYear()} {SITE.name}. All rights reserved. VAT {SITE.vatNumber}
+              © {new Date().getFullYear()} {SITE.name}.{" "}
+              {t({ en: "All rights reserved.", nl: "Alle rechten voorbehouden." })}{" "}
+              {t({ en: "VAT", nl: "Btw" })} {SITE.vatNumber}
             </span>
             <span>
               <a

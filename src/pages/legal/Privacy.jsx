@@ -1,15 +1,20 @@
-import { Link } from "react-router-dom";
 import LegalLayout from "../../components/LegalLayout";
 import { SITE } from "../../config/site";
+import { Link, useLang } from "../../lib/i18n";
 
-// Template written for a Belgian photography business. Have it checked against how you actually
-// work (email provider, form service, gallery platform, accountant) before launch.
-export default function Privacy() {
+// Template written for a Belgian photography business, in English and Dutch. Have it checked
+// against how you actually work (gallery platform, accountant) before launch, and keep both
+// languages in sync.
+const mail = <a href={`mailto:${SITE.email}`}>{SITE.email}</a>;
+const dpa = (
+  <a href="https://www.dataprotectionauthority.be" target="_blank" rel="noopener noreferrer">
+    www.dataprotectionauthority.be
+  </a>
+);
+
+function English() {
   return (
-    <LegalLayout
-      title="Privacy policy"
-      intro={`This policy explains what personal data ${SITE.name} collects, why, and what rights you have under the EU General Data Protection Regulation (GDPR).`}
-    >
+    <>
       <h2>1. Who we are</h2>
       <p>The controller responsible for your personal data is:</p>
       <ul>
@@ -18,9 +23,7 @@ export default function Privacy() {
         </li>
         <li>{SITE.address}</li>
         <li>Enterprise number {SITE.enterpriseNumber}</li>
-        <li>
-          Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </li>
+        <li>Email: {mail}</li>
       </ul>
 
       <h2>2. What data we collect</h2>
@@ -64,7 +67,7 @@ export default function Privacy() {
           6(1)(a)), which you can withdraw at any time.
         </li>
         <li>
-          Showing the Calendly booking calendar: only with your consent. Booking a call is a step
+          Showing the Calendly booking calendar: only with your consent. Booking a session is a step
           you take before entering into a contract (Art. 6(1)(b)).
         </li>
         <li>
@@ -88,7 +91,7 @@ export default function Privacy() {
           is processed in the European Union.
         </li>
         <li>
-          Appointment booking: Calendly LLC (United States), when you book a call through our
+          Appointment booking: Calendly LLC (United States), when you book a session through our
           contact page. Calendly only loads after you allow it.
         </li>
         <li>Online galleries and file delivery: [name of your gallery platform]</li>
@@ -124,19 +127,14 @@ export default function Privacy() {
       <p>
         You have the right to access your data, have it corrected or erased, restrict or object to
         its processing, receive it in a portable format, and withdraw consent at any time without
-        affecting earlier processing. Email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{" "}
-        and we'll respond within one month.
+        affecting earlier processing. Email us at {mail} and we'll respond within one month.
       </p>
 
       <h2>8. Complaints</h2>
       <p>
         If you think we're mishandling your data, please contact us first. You can also lodge a
         complaint with the Belgian Data Protection Authority (Gegevensbeschermingsautoriteit /
-        Autorité de protection des données), Drukpersstraat 35, 1000 Brussels,{" "}
-        <a href="https://www.dataprotectionauthority.be" target="_blank" rel="noopener noreferrer">
-          www.dataprotectionauthority.be
-        </a>
-        .
+        Autorité de protection des données), Drukpersstraat 35, 1000 Brussels, {dpa}.
       </p>
 
       <h2>9. Security</h2>
@@ -150,6 +148,170 @@ export default function Privacy() {
         We may update this policy when our services or the law change. The date at the top shows
         when it was last revised.
       </p>
+    </>
+  );
+}
+
+function Dutch() {
+  return (
+    <>
+      <h2>1. Wie we zijn</h2>
+      <p>De verwerkingsverantwoordelijke voor je persoonsgegevens is:</p>
+      <ul>
+        <li>
+          {SITE.legalName}, handelend onder de naam {SITE.name}
+        </li>
+        <li>{SITE.address}</li>
+        <li>Ondernemingsnummer {SITE.enterpriseNumber}</li>
+        <li>E-mail: {mail}</li>
+      </ul>
+
+      <h2>2. Welke gegevens we verzamelen</h2>
+      <ul>
+        <li>
+          <strong>Aanvragen:</strong> als je het contactformulier gebruikt, ons mailt of belt,
+          ontvangen we je naam, e-mailadres, telefoonnummer (indien opgegeven), gewenste datum, de
+          dienst waarin je interesse hebt en je bericht.
+        </li>
+        <li>
+          <strong>Klanten:</strong> als je ons boekt, verwerken we ook facturatiegegevens, adressen
+          en de informatie die nodig is om je shoot te plannen en af te leveren.
+        </li>
+        <li>
+          <strong>Foto's en film:</strong> beelden waarop je herkenbaar bent, zijn persoonsgegevens.
+        </li>
+        <li>
+          <strong>Technische gegevens:</strong> onze hostingprovider verwerkt automatisch je
+          IP-adres, browsertype en het tijdstip van je bezoek om de website te leveren en te
+          beveiligen.
+        </li>
+        <li>
+          <strong>Cookievoorkeur:</strong> je cookiekeuze wordt op je eigen toestel bewaard. Zie ons{" "}
+          <Link to="/cookies">cookiebeleid</Link>.
+        </li>
+      </ul>
+
+      <h2>3. Waarom we ze gebruiken en op welke rechtsgrond</h2>
+      <ul>
+        <li>
+          Om je aanvraag te beantwoorden en een offerte op te maken: stappen op jouw verzoek vóór
+          het sluiten van een overeenkomst (art. 6.1.b AVG).
+        </li>
+        <li>
+          Om de geboekte fotografie of film te plannen en af te leveren: uitvoering van een
+          overeenkomst (art. 6.1.b).
+        </li>
+        <li>Om facturen en boekhouding bij te houden: wettelijke verplichting (art. 6.1.c).</li>
+        <li>Om de website veilig en werkend te houden: ons gerechtvaardigd belang (art. 6.1.f).</li>
+        <li>
+          Om beelden van jou in ons portfolio of op sociale media te tonen: enkel met je toestemming
+          (art. 6.1.a), die je altijd kan intrekken.
+        </li>
+        <li>
+          Het tonen van de Calendly-boekingskalender: enkel met je toestemming. Een shoot boeken is
+          een stap die je zet vóór het sluiten van een overeenkomst (art. 6.1.b).
+        </li>
+        <li>
+          Om je onze nieuwsbrief over minishoots, aanbiedingen en nieuws te sturen: enkel als je het
+          vakje op ons contactformulier aanvinkt en bevestigt via de e-mail die we je sturen (art.
+          6.1.a). Je kan je altijd uitschrijven via de link in elke nieuwsbrief.
+        </li>
+        <li>
+          Statistiek- of marketingcookies: enkel met je toestemming. Momenteel gebruiken we er geen.
+        </li>
+      </ul>
+      <p>
+        We verkopen je gegevens nooit en gebruiken ze niet voor geautomatiseerde besluitvorming of
+        profilering.
+      </p>
+
+      <h2>4. Met wie we ze delen</h2>
+      <p>
+        We delen gegevens enkel met dienstverleners die ons helpen onze zaak te runnen, waar nodig
+        met een verwerkersovereenkomst:
+      </p>
+      <ul>
+        <li>Websitehosting: {SITE.hosting}</li>
+        <li>
+          E-mailverzending, contactbeheer en nieuwsbrieven: Brevo (Sendinblue SAS, Frankrijk).
+          Gegevens worden verwerkt in de Europese Unie.
+        </li>
+        <li>
+          Afspraken boeken: Calendly LLC (Verenigde Staten), als je via onze contactpagina een shoot
+          boekt. Calendly laadt pas nadat je dat toestaat.
+        </li>
+        <li>Online galerijen en het bezorgen van bestanden: [naam van je galerijplatform]</li>
+        <li>Onze boekhouder, voor facturen en belastingaangiftes</li>
+      </ul>
+      <p>We kunnen gegevens ook doorgeven als de wet dat vereist.</p>
+
+      <h2>5. Doorgifte buiten de EU</h2>
+      <p>
+        Sommige dienstverleners, zoals onze hostingprovider, zijn gevestigd in de Verenigde Staten.
+        Wanneer gegevens de Europese Economische Ruimte verlaten, steunen we op het EU-VS Data
+        Privacy Framework of op de modelcontractbepalingen van de Europese Commissie om ze te
+        beschermen.
+      </p>
+
+      <h2>6. Hoe lang we ze bewaren</h2>
+      <ul>
+        <li>Abonnees van de nieuwsbrief: tot je je uitschrijft.</li>
+        <li>Aanvragen die niet tot een boeking leiden: tot 12 maanden na ons laatste contact.</li>
+        <li>
+          Klantendossiers en facturen: zo lang als de Belgische boekhoud- en belastingwetgeving
+          vereist (momenteel 7 jaar).
+        </li>
+        <li>
+          Foto's en film: we bewaren een back-up van afgeleverd werk gedurende [X jaar], zodat we je
+          kunnen helpen als je je kopieën kwijt bent.
+        </li>
+        <li>
+          Hostinglogs: een korte periode die onze hostingprovider bepaalt, meestal enkele dagen tot
+          weken.
+        </li>
+      </ul>
+
+      <h2>7. Je rechten</h2>
+      <p>
+        Je hebt het recht om je gegevens in te kijken, te laten verbeteren of wissen, de verwerking
+        te beperken of er bezwaar tegen te maken, ze in een overdraagbaar formaat te ontvangen, en
+        je toestemming altijd in te trekken zonder dat dit eerdere verwerking beïnvloedt. Mail ons
+        op {mail} en we antwoorden binnen een maand.
+      </p>
+
+      <h2>8. Klachten</h2>
+      <p>
+        Denk je dat we niet goed met je gegevens omgaan, neem dan eerst contact met ons op. Je kan
+        ook een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000
+        Brussel, {dpa}.
+      </p>
+
+      <h2>9. Beveiliging</h2>
+      <p>
+        We beschermen je gegevens met passende technische en organisatorische maatregelen, waaronder
+        versleutelde verbindingen (HTTPS), beveiligde accounts en veilige back-ups.
+      </p>
+
+      <h2>10. Wijzigingen</h2>
+      <p>
+        We kunnen dit beleid aanpassen wanneer onze diensten of de wet veranderen. De datum bovenaan
+        toont wanneer het laatst werd bijgewerkt.
+      </p>
+    </>
+  );
+}
+
+export default function Privacy() {
+  const lang = useLang();
+  return (
+    <LegalLayout
+      page="privacy"
+      intro={{
+        en: `This policy explains what personal data ${SITE.name} collects, why, and what rights you have under the EU General Data Protection Regulation (GDPR).`,
+        nl: `Dit beleid legt uit welke persoonsgegevens ${SITE.name} verzamelt, waarom, en welke rechten je hebt onder de Algemene Verordening Gegevensbescherming (AVG/GDPR).`,
+      }}
+    >
+      {lang === "nl" ? <Dutch /> : <English />}
     </LegalLayout>
   );
 }

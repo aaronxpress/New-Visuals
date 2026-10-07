@@ -1,18 +1,58 @@
 // POST /api/contact: handles the inquiry form. Runs as a Vercel serverless function in
 // production and through vite.config.js on localhost. Uses Brevo (brevo.com) to:
 //   1. email the inquiry to the studio (reply goes straight to the sender),
-//   2. send the sender a confirmation email (a Brevo template the client can edit),
+//   2. send the sender a short confirmation email (a Brevo template the client can edit),
 //   3. save the sender as a contact in Brevo (optionally in an "inquiries" list),
 //   4. if they opted in, start Brevo's double opt-in for the newsletter list.
 // Configuration lives in environment variables: see .env.example.
+//
+// Abuse protection: requests must come from the site itself, are rate-limited per IP, bots are
+// filtered by a honeypot and a minimum fill-in time, every field is validated, and the
+// confirmation email never repeats free text, so the form can't be used to send spam to others.
 
 const BREVO = "https://api.brevo.com/v3";
 const env = (key, fallback = "") => process.env[key] || fallback;
 
+const SERVICES = { Weddings: "Huwelijk", Family: "Familie", Business: "Zakelijk" };
+const HEARD = ["", "Instagram", "Facebook", "Google", "Recommendation", "Wedding fair", "Other"];
+const NAME = /^[\p{L}\p{M}][\p{L}\p{M}' .-]{0,59}$/u;
+const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
+const MIN_FILL_MS = 3000;
+
+// Websites allowed to post to this form. Add more with ALLOWED_ORIGINS (comma separated).
+const ORIGINS = [
+  /^https:\/\/(www\.)?newvisualsfotografie\.(com|be)$/,
+  /^https:\/\/new-visuals[a-z0-9-]*\.vercel\.app$/,
+  /^http:\/\/localhost:\d+$/,
+];
+const originAllowed = (origin) =>
+  ORIGINS.some((re) => re.test(origin)) ||
+  env("ALLOWED_ORIGINS")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean)
+    .includes(origin);
+
+// Best-effort rate limit: 5 inquiries per 15 minutes per IP address (per server instance).
+const WINDOW_MS = 15 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map();
+function rateLimited(ip) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
 const clean = (value, max = 500) =>
   String(value ?? "")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .trim()
     .slice(0, max);
+
+const oneLine = (value, max) => clean(value, max).replace(/\s+/g, " ");
 
 const escapeHtml = (text) =>
   text.replace(
@@ -55,45 +95,70 @@ function layout(title, rows, intro = "") {
     </div></body></html>`;
 }
 
-// Service names as shown in the Dutch confirmation email.
-const SERVICE_NL = { Weddings: "Huwelijk", Family: "Familie", Business: "Zakelijk" };
-
 const numberEnv = (key) => {
   const n = Number(env(key));
   return Number.isInteger(n) && n > 0 ? n : null;
 };
 
+const header = (req, name) => {
+  const value = req.headers?.[name];
+  return Array.isArray(value) ? value[0] : value || "";
+};
+
 export default async function handler(req, res) {
+  res.setHeader?.("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+
+  // Only the website itself may use this form.
+  const origin = header(req, "origin");
+  if (!originAllowed(origin)) return res.status(403).json({ error: "Forbidden" });
+  if (!header(req, "content-type").includes("application/json")) {
+    return res.status(415).json({ error: "Unsupported content type" });
+  }
+
+  const ip =
+    header(req, "x-forwarded-for").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
+  if (rateLimited(ip)) {
+    return res.status(429).json({ error: "Too many messages. Please try again later." });
+  }
 
   let body = req.body ?? {};
   if (typeof body === "string") {
+    if (body.length > 20000) return res.status(413).json({ error: "Message too long" });
     try {
       body = JSON.parse(body || "{}");
     } catch {
       return res.status(400).json({ error: "Invalid request" });
     }
   }
+  if (!body || typeof body !== "object") return res.status(400).json({ error: "Invalid request" });
 
-  // Honeypot: real visitors never see or fill the "company" field.
-  if (body.company) return res.status(200).json({ ok: true });
+  // Bots: the hidden "company" field is filled, or the form was sent faster than a person could.
+  // They get a normal-looking reply but nothing is sent.
+  const elapsed = Number(body.elapsed);
+  if (body.company || !Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) {
+    return res.status(200).json({ ok: true });
+  }
 
   const data = {
-    first: clean(body.first, 80),
-    last: clean(body.last, 80),
-    email: clean(body.email, 200).toLowerCase(),
-    phone: clean(body.phone, 40),
-    service: clean(body.service, 40),
-    date: clean(body.date, 120),
-    location: clean(body.location, 160),
-    heard: clean(body.heard, 80),
+    first: oneLine(body.first, 60),
+    last: oneLine(body.last, 60),
+    email: oneLine(body.email, 200).toLowerCase(),
+    phone: oneLine(body.phone, 40).replace(/[^\d+()./ -]/g, ""),
+    service: SERVICES[body.service] ? body.service : "Weddings",
+    date: oneLine(body.date, 120),
+    location: oneLine(body.location, 160),
+    heard: HEARD.includes(body.heard) ? body.heard : "",
     message: clean(body.message, 5000),
     newsletter: body.newsletter === true,
     lang: body.lang === "en" ? "en" : "nl",
   };
 
-  if (!data.first || !/^\S+@\S+\.\S+$/.test(data.email) || !data.message) {
+  if (!data.first || !EMAIL.test(data.email) || !data.message) {
     return res.status(400).json({ error: "Please fill in your name, email and message." });
+  }
+  if (!NAME.test(data.first) || (data.last && !NAME.test(data.last))) {
+    return res.status(400).json({ error: "Please use only letters in your name." });
   }
   if (!env("BREVO_API_KEY") || !env("MAIL_TO") || !env("MAIL_FROM")) {
     console.error("Contact form: BREVO_API_KEY, MAIL_TO or MAIL_FROM is not set.");
@@ -115,7 +180,7 @@ export default async function handler(req, res) {
     ["Message", data.message],
   ];
 
-  // 1. The inquiry itself: if this fails, the visitor is told to email directly.
+  // 1. The inquiry itself, to the studio only: if this fails, the visitor is told to email directly.
   try {
     await brevo("/smtp/email", {
       sender,
@@ -141,22 +206,18 @@ export default async function handler(req, res) {
   const confirmTemplate = numberEnv("BREVO_CONFIRM_TEMPLATE_ID");
   const attributes = { FIRSTNAME: data.first, LASTNAME: data.last };
 
+  // The confirmation only contains the (validated) first name and the chosen service: never the
+  // visitor's free text, so nobody can use it to deliver their own content to someone else.
   const tasks = [
     brevo("/smtp/email", {
       to: [{ email: data.email, name }],
       replyTo: { email: env("MAIL_TO"), name: sender.name },
       tags: ["website-confirmation"],
       ...(confirmTemplate && data.lang === "nl"
-        ? // Dutch visitors: the client edits this email in Brevo → Templates; we fill in the details.
+        ? // Dutch visitors: the client edits this email in Brevo → Templates.
           {
             templateId: confirmTemplate,
-            params: {
-              FIRSTNAME: data.first,
-              LASTNAME: data.last,
-              SERVICE: SERVICE_NL[data.service] || data.service,
-              DATE: data.date,
-              MESSAGE: data.message,
-            },
+            params: { FIRSTNAME: data.first, SERVICE: SERVICES[data.service] },
           }
         : // English visitors (or no template set): built-in English email.
           {
@@ -164,12 +225,8 @@ export default async function handler(req, res) {
             subject: "Thanks for your message",
             htmlContent: layout(
               `Thank you, ${data.first}.`,
-              [
-                ["Service", data.service],
-                ["Date or period", data.date],
-                ["Your message", data.message],
-              ],
-              "We've received your message and will get back to you within two working days. Here's a copy of what you sent.",
+              [["Service", data.service]],
+              "We've received your message and will get back to you within two working days.",
             ),
           }),
     }),
@@ -188,7 +245,7 @@ export default async function handler(req, res) {
         attributes,
         includeListIds: [newsletterList],
         templateId: doiTemplate,
-        redirectionUrl: `${env("SITE_URL", "https://newvisualsfotografie.be")}/newsletter-confirmed`,
+        redirectionUrl: `${env("SITE_URL", "https://newvisualsfotografie.com")}/newsletter-confirmed`,
       }),
     );
   } else if (data.newsletter) {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Send, Tick } from "../icons";
 import { SITE } from "../config/site";
 import { Link, useLang, useT } from "../lib/i18n";
@@ -57,6 +57,11 @@ const TEXT = {
     nl: `Ja, hou me op de hoogte van minishoots, aanbiedingen en nieuws van ${SITE.name}. Je kan je altijd uitschrijven.`,
   },
   errFirst: { en: "Please tell us your name", nl: "Vul je naam in" },
+  errName: { en: "Please use only letters in your name", nl: "Gebruik enkel letters in je naam" },
+  tooMany: {
+    en: "You've sent several messages in a short time. Please try again in a few minutes, or email us directly at ",
+    nl: "Je stuurde kort na elkaar meerdere berichten. Probeer het over enkele minuten opnieuw, of mail ons rechtstreeks op ",
+  },
   errEmail: { en: "A valid email, please", nl: "Vul een geldig e-mailadres in" },
   errMessage: {
     en: "Share a few words about your vision",
@@ -104,9 +109,14 @@ function Field({ label, error, optional, children }) {
   );
 }
 
+// Same rule as the server (api/contact.js): letters, spaces, apostrophes, dots and hyphens.
+const NAME = /^[p{L}p{M}][p{L}p{M}' .-]{0,59}$/u;
+
 function validate(form, t) {
   const errors = {};
   if (!form.first.trim()) errors.first = t(TEXT.errFirst);
+  else if (!NAME.test(form.first.trim())) errors.first = t(TEXT.errName);
+  if (form.last.trim() && !NAME.test(form.last.trim())) errors.last = t(TEXT.errName);
   if (!/^\S+@\S+\.\S+$/.test(form.email)) errors.email = t(TEXT.errEmail);
   if (!form.message.trim()) errors.message = t(TEXT.errMessage);
   return errors;
@@ -119,7 +129,8 @@ export default function ContactForm({ service, message }) {
   const lang = useLang();
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error | limited
+  const startedAt = useRef(Date.now()); // lets the server ignore bots that submit instantly
 
   useEffect(() => {
     if (service) setForm((f) => ({ ...f, service }));
@@ -142,9 +153,9 @@ export default function ContactForm({ service, message }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...form, lang }),
+        body: JSON.stringify({ ...form, lang, elapsed: Date.now() - startedAt.current }),
       });
-      setStatus(res.ok ? "sent" : "error");
+      setStatus(res.ok ? "sent" : res.status === 429 ? "limited" : "error");
     } catch {
       setStatus("error");
     }
@@ -238,7 +249,7 @@ export default function ContactForm({ service, message }) {
               autoComplete="given-name"
             />
           </Field>
-          <Field label={t(TEXT.last)} optional>
+          <Field label={t(TEXT.last)} error={errors.last} optional>
             <input
               className={inputClass}
               style={inputStyle}
@@ -347,12 +358,12 @@ export default function ContactForm({ service, message }) {
             <span>{t(TEXT.newsletter)}</span>
           </label>
 
-          {status === "error" && (
+          {(status === "error" || status === "limited") && (
             <p
               className="rounded-xl bg-[var(--panel)] px-4 py-3 text-sm md:col-span-2"
               role="alert"
             >
-              {t(TEXT.sendError)}
+              {t(status === "limited" ? TEXT.tooMany : TEXT.sendError)}
               <a href={`mailto:${SITE.email}`} className="underline">
                 {SITE.email}
               </a>
